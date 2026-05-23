@@ -1,0 +1,13 @@
+
+
+- condition
+    if / else
+    Ternary Operator
+
+- Loops 
+
+- Functions 
+    Declarations Function
+    Expression Function
+        Anonymous Functions
+        Arrow Functions

@@ -1,0 +1,39 @@
+Front-End 2 Outline: (40 hr => 14 lect) 
+    1- JS (24 hr => 8lect)
+        1-1 JS Basics (12hr => 4lect)
+            المتغيرات - جمل التحكم والشروط - الدوال - المصفوفات
+   
+           lect 4
+             Number - String - Arrays - Objects - Date
+
+
+    2- JS DOM  
+        lect 5
+            - DOM Tree
+            - access Elements - change content - style - class Elements
+        lect 6
+            DOM events
+            create - delete Elements
+            Form validation - Prevent Default
+        
+        lect 7
+            JS API - storge 
+            Asynchronous Function   
+            Fetch API
+                JSON
+                Async/Await
+        -----(7 lect  -  21 hr)
+
+        JS Project 
+            To Do List app
+            EC app
+
+    2- TailWindCSS (3hr => 1 lect)
+    3- Bootstrap (9hr => 3 lect)
+    
+
+    40 / 14 lect
+    4- React (6hr => 2 lect)
+
+
+EC project 

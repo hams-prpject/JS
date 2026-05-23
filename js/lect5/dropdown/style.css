@@ -1,0 +1,25 @@
+.list {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.dropdown {
+    translate: 0 -200%;
+    position: absolute;
+    top: 100%;
+    padding: 1rem;
+    background-color: lightgoldenrodyellow;
+    transition: 1s;
+
+
+    a {
+        display: block;
+        text-decoration: none;
+        padding: 1rem;
+    }
+
+    &.show {
+        translate: 0 0%;
+    }
+}

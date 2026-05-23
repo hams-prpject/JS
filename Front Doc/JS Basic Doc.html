@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل أساسيات JavaScript التفاعلي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap"
+        rel="stylesheet">
+    <!-- مكتبة لتلوين الكود (PrismJS) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <link rel="stylesheet" href="./css/main.css">
+
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- الهيدر -->
+    <header class="bg-indigo-900 text-white sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fa-brands fa-js text-yellow-400 text-3xl"></i>
+                <div>
+                    <h1 class="text-xl font-bold">أساسيات JavaScript</h1>
+                    <p class="text-xs text-indigo-200">الدليل التفاعلي للمبتدئين</p>
+                </div>
+            </div>
+            <a href="#intro"
+                class="bg-indigo-700 hover:bg-indigo-600 px-4 py-2 rounded-lg text-sm font-medium transition">
+                ابدأ التعلم
+            </a>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-8 flex flex-col lg:flex-row gap-8">
+
+        <!-- القائمة الجانبية (للتنقل) -->
+        <aside class="lg:w-1/4 shrink-0">
+            <nav
+                class="bg-white rounded-xl shadow-md p-4 sticky top-24 max-h-[calc(100vh-6rem)] overflow-y-auto hidden lg:block">
+                <h3 class="font-bold text-gray-900 mb-4 px-2 border-b pb-2">فهرس المواضيع</h3>
+                <ul class="space-y-1 text-sm font-medium text-gray-600">
+                    <li><a href="#intro"
+                            class="block px-3 py-2 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg transition">مقدمة
+                            وتعريف</a></li>
+                    <li><a href="#where-to"
+                            class="block px-3 py-2 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg transition">أين
+                            نكتب الكود؟</a></li>
+                    <li><a href="#output"
+                            class="block px-3 py-2 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg transition">الإخراج
+                            (Output)</a></li>
+                    <li><a href="#syntax"
+                            class="block px-3 py-2 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg transition">الصيغة
+                            والتعليقات</a></li>
+                    <li><a href="#variables"
+                            class="block px-3 py-2 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg transition">المتغيرات
+                            (Variables) - مهم جداً</a></li>
+                    <li><a href="#datatypes"
+                            class="block px-3 py-2 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg transition">أنواع
+                            البيانات (Data Types)</a></li>
+                    <li><a href="#scope"
+                            class="block px-3 py-2 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg transition">نطاق
+                            المتغيرات (Scope)</a></li>
+                    <li><a href="#operators"
+                            class="block px-3 py-2 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg transition">المعاملات
+                            (Operators) وأهمية +</a></li>
+                    <li><a href="#conditions"
+                            class="block px-3 py-2 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg transition">الشروط
+                            (Conditions)</a></li>
+                    <li><a href="#loops"
+                            class="block px-3 py-2 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg transition">الحلقات
+                            التكرارية (Loops)</a></li>
+                    <li><a href="#functions"
+                            class="block px-3 py-2 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg transition">الدوال
+                            (Functions)</a></li>
+                    <li><a href="#objects"
+                            class="block px-3 py-2 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg transition">الكائنات
+                            (Objects)</a></li>
+                    <li><a href="#dates"
+                            class="block px-3 py-2 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg transition">التواريخ
+                            (Dates)</a></li>
+                    <li><a href="#arrays"
+                            class="block px-3 py-2 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg transition">المصفوفات
+                            (Arrays)</a></li>
+                    <li><a href="#methods"
+                            class="block px-3 py-2 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg transition">دوال
+                            النصوص والأرقام</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="lg:w-3/4 space-y-12">
+
+            <!-- 1. Introduction -->
+            <section id="intro" class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8 scroll-mt-24">
+                <h2 class="text-2xl font-bold text-indigo-900 mb-4 flex items-center gap-2">
+                    <span
+                        class="bg-indigo-100 text-indigo-700 w-8 h-8 flex items-center justify-center rounded-full text-sm">1</span>
+                    JavaScript Introduction
+                </h2>
+                <p class="text-gray-600 mb-4 leading-relaxed">
+                    JavaScript هي لغة برمجة تتيح لك تنفيذ ميزات معقدة على صفحة الويب. في كل مرة ترى فيها صفحة ويب تقوم
+                    بأكثر من مجرد عرض معلومات ثابتة (مثل تحديثات المحتوى التفاعلية، الرسوم المتحركة، خرائط تفاعلية،
+                    رسومات متحركة 2D/3D)، يمكنك التأكد أن JavaScript متورطة.
+                </p>
+                <div class="bg-blue-50 border-r-4 border-blue-500 p-4 rounded text-blue-800 text-sm">
+                    <strong>معلومة:</strong> هي لغة الويب الأكثر شعبية (Front-end)، وتستخدم أيضاً في الخلفية (Back-end)
+                    عبر Node.js.
+                </div>
+                <div class="mt-6">
+                    <h4 class="font-bold text-gray-800 mb-2">مهمة الطالب:</h4>
+                    <p class="text-gray-600">ابحث عن موقع يستخدم JavaScript بشكل واضح (مثل Google Maps أو Facebook)
+                        وحاول تحديد ما الذي تفعله الـ JS هناك.</p>
+                </div>
+            </section>
+
+            <!-- 2. Where To -->
+            <section id="where-to"
+                class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8 scroll-mt-24">
+                <h2 class="text-2xl font-bold text-indigo-900 mb-4 flex items-center gap-2">
+                    <span
+                        class="bg-indigo-100 text-indigo-700 w-8 h-8 flex items-center justify-center rounded-full text-sm">2</span>
+                    JavaScript Where To
+                </h2>
+                <p class="text-gray-600 mb-4">
+                    يمكن وضع كود JavaScript داخل ملف HTML في ثلاثة أماكن:
+                </p>
+                <ul class="list-disc list-inside space-y-2 text-gray-700 mb-6">
+                    <li><strong>في الـ head:</strong> جيد عندما يحتاج الكود إلى التحميل قبل العناصر.</li>
+                    <li><strong>في الـ body (في النهاية):</strong> هذا هو الأفضل للأداء، لأن الصفحة تظهر للمستخدم أولاً
+                        ثم يتم تحميل الكود.</li>
+                    <li><strong>ملف خارجي (.js):</strong> لفصل الكود عن التصميم وتنظيم المشروع.</li>
+                </ul>
+                <pre class="rounded-lg overflow-hidden"><code class="language-html">&lt;!-- ملف خارجي --&gt;
+&lt;script src="script.js"&gt;&lt;/script&gt;
+
+&lt;!-- كود داخلي --&gt;
+
+&lt;script&gt;
+
+  document.getElementById("demo").innerHTML = 
+  "Hello JavaScript!";
+&lt;/script&gt;</code></pre>
+            </section>
+
+            <!-- 3. Output -->
+            <section id="output" class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8 scroll-mt-24">
+                <h2 class="text-2xl font-bold text-indigo-900 mb-4 flex items-center gap-2">
+                    <span
+                        class="bg-indigo-100 text-indigo-700 w-8 h-8 flex items-center justify-center rounded-full text-sm">3</span>
+                    JavaScript Output
+                </h2>
+                <p class="text-gray-600 mb-4">لعرض البيانات للمستخدم، لدينا عدة طرق:</p>
+                <div class="grid md:grid-cols-2 gap-4 mb-6">
+                    <div class="bg-gray-50 p-4 rounded-lg border">
+                        <code class="text-pink-600 font-bold">window.alert()</code>
+                        <p class="text-xs text-gray-500 mt-1">إظهار نافذة منبثقة (Alert).</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg border">
+                        <code class="text-pink-600 font-bold">document.write()</code>
+                        <p class="text-xs text-gray-500 mt-1">الكتابة مباشرة في مستند HTML (يستخدم للاختبار فقط).</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg border">
+                        <code class="text-pink-600 font-bold">innerHTML</code>
+                        <p class="text-xs text-gray-500 mt-1">تعديل محتوى عنصر HTML.</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg border">
+                        <code class="text-pink-600 font-bold">console.log()</code>
+                        <p class="text-xs text-gray-500 mt-1">الكتابة في وحدة تحكم المتصفح (للمبرمجين).</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Console Demo -->
+                <div class="bg-gray-900 rounded-xl p-4 mt-4">
+                    <div class="text-white text-sm mb-2">جرب الكود بنفسك:</div>
+                    <textarea id="code-output"
+                        class="code-editor w-full bg-gray-800 text-green-400 p-3 rounded-lg border border-gray-700 focus:outline-none focus:border-indigo-500 h-24 text-sm">
+console.log("مرحباً بك في عالم البرمجة!");
+alert("هذه رسالة منبثقة");</textarea>
+                    <button onclick="runCode('code-output', 'console-output')"
+                        class="mt-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded text-sm font-medium transition">تشغيل</button>
+                    <div id="console-output"
+                        class="mt-3 bg-gray-800 text-gray-300 p-3 rounded-lg font-mono text-xs border-t border-gray-700 h-16 overflow-auto">
+                        النتيجة ستظهر هنا...</div>
+                </div>
+            </section>
+
+            <!-- 4. Syntax & Statements -->
+            <section id="syntax" class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8 scroll-mt-24">
+                <h2 class="text-2xl font-bold text-indigo-900 mb-4 flex items-center gap-2">
+                    <span
+                        class="bg-indigo-100 text-indigo-700 w-8 h-8 flex items-center justify-center rounded-full text-sm">4</span>
+                    JavaScript Syntax & Statements
+                </h2>
+                <ul class="list-disc list-inside space-y-2 text-gray-700 mb-4">
+                    <li>تنتهي الأوامر بفاصلة منقوطة <code class="bg-gray-200 px-1 rounded text-sm">;</code>.</li>
+                    <li>الأقواس المتعرجة <code class="bg-gray-200 px-1 rounded text-sm">{}</code> تحدد نطاق الكود.</li>
+                    <li>حساسة لحالة الأحرف (Case Sensitive).</li>
+                </ul>
+                <h3 class="font-bold text-lg mb-2">التعليقات (Comments)</h3>
+                <pre><code class="language-javascript">// هذا تعليق على سطر واحد
+
+/* هذا تعليق
+   على عدة أسطر */</code></pre>
+            </section>
+
+            <!-- 5. Variables (Detailed) -->
+            <section id="variables"
+                class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8 scroll-mt-24">
+                <div class="flex justify-between items-start">
+                    <h2 class="text-2xl font-bold text-indigo-900 mb-4 flex items-center gap-2">
+                        <span
+                            class="bg-indigo-100 text-indigo-700 w-8 h-8 flex items-center justify-center rounded-full text-sm">5</span>
+                        المتغيرات (Variables)
+                    </h2>
+                    <span class="bg-red-100 text-red-600 text-xs px-2 py-1 rounded font-bold">مهم جداً</span>
+                </div>
+
+                <p class="text-gray-600 mb-6">المتغير هو وعاء (Container) نحفظ فيه البيانات لنستخدمها لاحقاً.</p>
+
+                <div class="space-y-4 mb-8">
+                    <div class="border-l-4 border-green-500 pl-4 py-2 bg-green-50 rounded-r">
+                        <h4 class="font-bold text-green-800">let</h4>
+                        <p class="text-sm text-gray-600">الطريقة الحديثة (ES6). يمكن تغيير قيمته لاحقاً.
+                            <strong>نستخدمها بنسبة 90%.</strong>
+                        </p>
+                    </div>
+                    <div class="border-l-4 border-purple-500 pl-4 py-2 bg-purple-50 rounded-r">
+                        <h4 class="font-bold text-purple-800">const</h4>
+                        <p class="text-sm text-gray-600">ثابت. بمجرد تعيين القيمة لا يمكن تغييرها. نستخدمه للقيم التي لا
+                            تتغير (مثل الثوابت).</p>
+                    </div>
+                    <div class="border-l-4 border-gray-500 pl-4 py-2 bg-gray-100 rounded-r opacity-70">
+                        <h4 class="font-bold text-gray-800">var</h4>
+                        <p class="text-sm text-gray-600">الطريقة القديمة. لها مشاكل في الـ Scope. يفضل تجنبها في الكود
+                            الحديث.</p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-900 rounded-xl p-4">
+                    <div class="text-white text-sm mb-2">تجربة المتغيرات:</div>
+                    <textarea id="code-var"
+                        class="code-editor w-full bg-gray-800 text-green-400 p-3 rounded-lg border border-gray-700 h-32 text-sm focus:outline-none">let studentName = "أحمد";
+studentName = "خالد"; // تغيير القيمة
+
+const PI = 3.14;
+// PI = 5; // هذا سيسبب خطأ لأن const لا يتغير
+
+console.log("الطالب: " + studentName);
+console.log("قيمة الثابت: " + PI);</textarea>
+                    <button onclick="runCode('code-var', 'out-var')"
+                        class="mt-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded text-sm font-medium transition">تشغيل</button>
+                    <div id="out-var"
+                        class="mt-3 bg-gray-800 text-gray-300 p-3 rounded-lg font-mono text-xs border-t border-gray-700 h-20 overflow-auto">
+                    </div>
+                </div>
+
+                <div class="mt-6 bg-yellow-50 p-4 rounded-lg border border-yellow-200">
+                    <h4 class="font-bold text-yellow-800">مهمة الطالب:</h4>
+                    <p class="text-sm text-gray-700 mt-1">قم بتعريف متغير <code>age</code> واستخدم <code>let</code>، ثم
+                        اطبع "العمر: 20". بعد ذلك، قم بتعريف متغير <code>country</code> باستخدام <code>const</code>
+                        واطبعه.</p>
+                </div>
+            </section>
+
+            <!-- 6. Data Types -->
+            <section id="datatypes"
+                class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8 scroll-mt-24">
+                <h2 class="text-2xl font-bold text-indigo-900 mb-4 flex items-center gap-2">
+                    <span
+                        class="bg-indigo-100 text-indigo-700 w-8 h-8 flex items-center justify-center rounded-full text-sm">6</span>
+                    أنواع البيانات (Data Types)
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-3 border rounded hover:shadow-md transition">
+                        <code class="font-bold text-blue-600">String</code>
+                        <p class="text-sm text-gray-500">نصوص، تكتب بين علامات تنصيص "" أو ''.</p>
+                    </div>
+                    <div class="p-3 border rounded hover:shadow-md transition">
+                        <code class="font-bold text-blue-600">Number</code>
+                        <p class="text-sm text-gray-500">أرقام، صحيحة أو عشرية. مثال: 100, 3.14.</p>
+                    </div>
+                    <div class="p-3 border rounded hover:shadow-md transition">
+                        <code class="font-bold text-blue-600">Boolean</code>
+                        <p class="text-sm text-gray-500">قيمة منطقية: إما true أو false.</p>
+                    </div>
+                    <div class="p-3 border rounded hover:shadow-md transition">
+                        <code class="font-bold text-blue-600">Undefined</code>
+                        <p class="text-sm text-gray-500">متغير تم تعريفه ولم يعطى قيمة.</p>
+                    </div>
+                    <div class="p-3 border rounded hover:shadow-md transition">
+                        <code class="font-bold text-blue-600">Null</code>
+                        <p class="text-sm text-gray-500">قيمة فارغة عمداً.</p>
+                    </div>
+                    <div class="p-3 border rounded hover:shadow-md transition">
+                        <code class="font-bold text-blue-600">Object / Array</code>
+                        <p class="text-sm text-gray-500">هياكل بيانات معقدة سنناقشها لاحقاً.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. Scope -->
+            <section id="scope" class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8 scroll-mt-24">
+                <h2 class="text-2xl font-bold text-indigo-900 mb-4 flex items-center gap-2">
+                    <span
+                        class="bg-indigo-100 text-indigo-700 w-8 h-8 flex items-center justify-center rounded-full text-sm">7</span>
+                    نطاق المتغيرات (Scope)
+                </h2>
+                <p class="text-gray-600 mb-4">الـ Scope هو مدى إمكانية الوصول للمتغير.</p>
+
+                <div class="bg-gray-50 p-6 rounded-lg border border-gray-200 mb-4">
+                    <h3 class="font-bold text-gray-800 mb-2">Block Scope (نطاق الكتلة)</h3>
+                    <p class="text-sm text-gray-600 mb-2">المتغيرات المعرفة بـ <code>let</code> و <code>const</code> لا
+                        يمكن الوصول إليها خارج الأقواس <code>{}</code>.</p>
+                    <pre><code class="language-javascript">{
+  let x = 10;
+}
+// console.log(x); // خطأ! x لا يمكن الوصول إليها هنا</code></pre>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                    <h3 class="font-bold text-gray-800 mb-2">Function Scope (نطاق الدالة)</h3>
+                    <p class="text-sm text-gray-600 mb-2">المتغيرات المعرفة بـ <code>var</code> يمكن الوصول إليها خارج
+                        الكتل ولكن داخل الدوال.</p>
+                </div>
+            </section>
+
+            <!-- 8. Operators -->
+            <section id="operators"
+                class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8 scroll-mt-24">
+                <h2 class="text-2xl font-bold text-indigo-900 mb-4 flex items-center gap-2">
+                    <span
+                        class="bg-indigo-100 text-indigo-700 w-8 h-8 flex items-center justify-center rounded-full text-sm">8</span>
+                    المعاملات (Operators) وأهمية +
+                </h2>
+
+                <div class="bg-red-50 border border-red-200 p-4 rounded-lg mb-6">
+                    <h3 class="text-red-800 font-bold mb-2"><i class="fa-solid fa-triangle-exclamation"></i> التحذير حول
+                        علامة (+)</h3>
+                    <p class="text-red-700 text-sm">
+                        علامة <code>+</code> لها وظيفتان:
+                    </p>
+                    <ul class="list-disc list-inside text-sm text-red-700 mt-2">
+                        <li><strong>جمع أرقام:</strong> <code>10 + 20 = 30</code></li>
+                        <li><strong>دمج نصوص (Concatenation):</strong> <code>"10" + "20" = "1020"</code></li>
+                        <li>إذا جمعت نص ورقم، الناتج يكون نصاً!</li>
+                    </ul>
+                </div>
+
+                <h3 class="font-bold text-lg mb-2">أنواع المعاملات:</h3>
+                <div class="grid grid-cols-2 gap-2 text-sm mb-4">
+                    <div><strong>+</strong> <span class="text-gray-500">جمع / دمج</span></div>
+                    <div><strong>-</strong> <span class="text-gray-500">طرح</span></div>
+                    <div><strong>*</strong> <span class="text-gray-500">ضرب</span></div>
+                    <div><strong>/</strong> <span class="text-gray-500">قسمة</span></div>
+                    <div><strong>%</strong> <span class="text-gray-500">باقي القسمة (Modulus)</span></div>
+                    <div><strong>**</strong> <span class="text-gray-500">أس (Power)</span></div>
+                </div>
+
+                <div class="bg-gray-900 rounded-xl p-4">
+                    <div class="text-white text-sm mb-2">اختبر الفرق بين جمع الأرقام والنصوص:</div>
+                    <textarea id="code-op"
+                        class="code-editor w-full bg-gray-800 text-green-400 p-3 rounded-lg border border-gray-700 h-24 text-sm focus:outline-none">let x = 10 + 5;        // 15
+let y = "10" + 5;       // "105" (نص)
+let z = "Hello " + 5;   // "Hello 5"
+
+console.log(x);
+console.log(y);
+console.log(z);</textarea>
+                    <button onclick="runCode('code-op', 'out-op')"
+                        class="mt-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded text-sm font-medium transition">تشغيل</button>
+                    <div id="out-op"
+                        class="mt-3 bg-gray-800 text-gray-300 p-3 rounded-lg font-mono text-xs border-t border-gray-700 h-20 overflow-auto">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9. Conditions -->
+            <section id="conditions"
+                class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8 scroll-mt-24">
+                <h2 class="text-2xl font-bold text-indigo-900 mb-4 flex items-center gap-2">
+                    <span
+                        class="bg-indigo-100 text-indigo-700 w-8 h-8 flex items-center justify-center rounded-full text-sm">9</span>
+                    الشروط (Conditions)
+                </h2>
+                <p class="text-gray-600 mb-4">تستخدم لاتخاذ قرارات في الكود.</p>
+                <pre class="rounded-lg mb-4"><code class="language-javascript">let hour = 10;
+
+if (hour < 12) {
+  console.log("صباح الخير!");
+} else if (hour >= 12 && hour < 18) {
+  console.log("مساء الخير!");
+} else {
+  console.log("مساء الورد!");
+}</code></pre>
+                <p class="text-gray-600 mb-4">يمكن اختصار الشرط باستخدام <strong>Ternary Operator</strong> (شرط ذو ثلاثة
+                    أجزاء):</p>
+                <pre class="rounded-lg"><code class="language-javascript">let age = 18;
+let message = (age >= 18) ? "بالغ" : "قاصر";</code></pre>
+            </section>
+
+            <!-- 10. Loops -->
+            <section id="loops" class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8 scroll-mt-24">
+                <h2 class="text-2xl font-bold text-indigo-900 mb-4 flex items-center gap-2">
+                    <span
+                        class="bg-indigo-100 text-indigo-700 w-8 h-8 flex items-center justify-center rounded-full text-sm">10</span>
+                    الحلقات التكرارية (Loops)
+                </h2>
+                <p class="text-gray-600 mb-4">تستخدم لتكرار كود معين عدة مرات بدلاً من كتابته يدوياً.</p>
+
+                <div class="mb-6">
+                    <h3 class="font-bold text-gray-800 mb-2">حلقة for:</h3>
+                    <pre><code class="language-javascript">for (let i = 0; i < 5; i++) {
+  console.log("العدد: " + i);
+}</code></pre>
+                </div>
+
+                <div class="mb-6">
+                    <h3 class="font-bold text-gray-800 mb-2">حلقة while:</h3>
+                    <pre><code class="language-javascript">let i = 0;
+while (i < 5) {
+  console.log("حلقة while");
+  i++;
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- 11. Functions -->
+            <section id="functions"
+                class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8 scroll-mt-24">
+                <div class="flex justify-between items-start">
+                    <h2 class="text-2xl font-bold text-indigo-900 mb-4 flex items-center gap-2">
+                        <span
+                            class="bg-indigo-100 text-indigo-700 w-8 h-8 flex items-center justify-center rounded-full text-sm">11</span>
+                        الدوال (Functions)
+                    </h2>
+                    <span class="bg-red-100 text-red-600 text-xs px-2 py-1 rounded font-bold">أهم موضوع</span>
+                </div>
+
+                <p class="text-gray-600 mb-4">الدوال هي كتل من الكود تقوم بمهمة محددة. يتم تنفيذها عند استدعائها.</p>
+
+                <h3 class="font-bold text-gray-800 mb-2">الصيغة التقليدية:</h3>
+                <pre><code class="language-javascript">function greet(name) {
+  return "مرحباً " + name;
+}
+
+console.log(greet("سالم"));</code></pre>
+
+                <h3 class="font-bold text-gray-800 mb-2 mt-4">الصيغة الحديثة (Arrow Function):</h3>
+                <pre><code class="language-javascript">const add = (a, b) => {
+  return a + b;
+}
+
+// اختصار إذا كان سطر واحد
+const multiply = (a, b) => a * b;</code></pre>
+
+                <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-200 mt-6">
+                    <h4 class="font-bold text-yellow-800">مهمة الطالب:</h4>
+                    <p class="text-sm text-gray-700 mt-1">أنشئ دالة اسمها <code>calculateAge</code> تستقبل سنة الميلاد
+                        وترجع العمر الحالي. (استخدم السنة الحالية في الكود).</p>
+                </div>
+            </section>
+
+            <!-- 12. Objects -->
+            <section id="objects" class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8 scroll-mt-24">
+                <h2 class="text-2xl font-bold text-indigo-900 mb-4 flex items-center gap-2">
+                    <span
+                        class="bg-indigo-100 text-indigo-700 w-8 h-8 flex items-center justify-center rounded-full text-sm">12</span>
+                    الكائنات (Objects)
+                </h2>
+                <p class="text-gray-600 mb-4">الـ Objects هي متغيرات تحتوي على قيم متعددة (خصائص Properties وطرق
+                    Methods).</p>
+                <pre><code class="language-javascript">const car = {
+  brand: "Toyota",
+  model: "Camry",
+  year: 2022,
+  start: function() {
+    console.log("Car started!");
+  }
+};
+
+console.log(car.brand); // الوصول للخاصية
+car.start(); // استدعاء الدالة</code></pre>
+            </section>
+
+            <!-- 13. Dates -->
+            <section id="dates" class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8 scroll-mt-24">
+                <h2 class="text-2xl font-bold text-indigo-900 mb-4 flex items-center gap-2">
+                    <span
+                        class="bg-indigo-100 text-indigo-700 w-8 h-8 flex items-center justify-center rounded-full text-sm">13</span>
+                    التواريخ (Dates)
+                </h2>
+                <p class="text-gray-600 mb-4">JavaScript لديها كائن مدمج للتعامل مع الوقت والتاريخ.</p>
+                <pre><code class="language-javascript">const now = new Date();
+
+console.log(now); // الوقت الآن
+console.log(now.getFullYear()); // السنة
+console.log(now.getMonth() + 1); // الشهر (من 0 إلى 11، لذا نضيف 1)
+console.log(now.getDate()); // اليوم</code></pre>
+            </section>
+
+            <!-- 14. Arrays -->
+            <section id="arrays" class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8 scroll-mt-24">
+                <h2 class="text-2xl font-bold text-indigo-900 mb-4 flex items-center gap-2">
+                    <span
+                        class="bg-indigo-100 text-indigo-700 w-8 h-8 flex items-center justify-center rounded-full text-sm">14</span>
+                    المصفوفات (Arrays)
+                </h2>
+                <p class="text-gray-600 mb-4">المصفوفات تستخدم لتخزين عدة قيم في متغير واحد. يبدأ العد من 0.</p>
+                <pre><code class="language-javascript">const fruits = ["Apple", "Banana", "Orange"];
+
+// الوصول
+console.log(fruits[0]); // Apple
+
+// التعديل
+fruits[0] = "Mango";</code></pre>
+            </section>
+
+            <!-- 15. Methods -->
+            <section id="methods" class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8 scroll-mt-24">
+                <h2 class="text-2xl font-bold text-indigo-900 mb-4 flex items-center gap-2">
+                    <span
+                        class="bg-indigo-100 text-indigo-700 w-8 h-8 flex items-center justify-center rounded-full text-sm">15</span>
+                    أهم الدوال الخاصة (Methods)
+                </h2>
+                <p class="text-gray-600 mb-6">الدوال الجاهزة (Built-in Methods) مهمة جداً لتسهيل المعالجة.</p>
+
+                <div class="space-y-6">
+                    <!-- String Methods -->
+                    <div>
+                        <h3 class="font-bold text-lg text-indigo-800 mb-2 border-b pb-2">1. دوال النصوص (String Methods)
+                        </h3>
+                        <ul class="list-disc list-inside text-sm text-gray-700 space-y-1 mb-2">
+                            <li><code class="bg-gray-200 px-1">.length</code> : عدد أحرف النص.</li>
+                            <li><code class="bg-gray-200 px-1">.toUpperCase()</code> : تحويل لحروف كبيرة.</li>
+                            <li><code class="bg-gray-200 px-1">.toLowerCase()</code> : تحويل لحروف صغيرة.</li>
+                            <li><code class="bg-gray-200 px-1">.slice(start, end)</code> : قص جزء من النص.</li>
+                            <li><code class="bg-gray-200 px-1">.split(separator)</code> : تحويل النص لمصفوفة.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Array Methods -->
+                    <div>
+                        <h3 class="font-bold text-lg text-indigo-800 mb-2 border-b pb-2">2. دوال المصفوفات (Array
+                            Methods)</h3>
+                        <ul class="list-disc list-inside text-sm text-gray-700 space-y-1 mb-2">
+                            <li><code class="bg-gray-200 px-1">.push(item)</code> : إضافة عنصر في النهاية.</li>
+                            <li><code class="bg-gray-200 px-1">.pop()</code> : حذف العنصر الأخير.</li>
+                            <li><code class="bg-gray-200 px-1">.shift()</code> : حذف العنصر الأول.</li>
+                            <li><code class="bg-gray-200 px-1">.length</code> : عدد العناصر.</li>
+                            <li><code class="bg-gray-200 px-1">.map()</code> : تنفيذ دالة على كل عنصر وإنشاء مصفوفة
+                                جديدة.</li>
+                            <li><code class="bg-gray-200 px-1">.filter()</code> : تصفية العناصر حسب شرط.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Number Methods -->
+                    <div>
+                        <h3 class="font-bold text-lg text-indigo-800 mb-2 border-b pb-2">3. دوال الأرقام (Number
+                            Methods)</h3>
+                        <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+                            <li><code class="bg-gray-200 px-1">.toString()</code> : تحويل الرقم لنص.</li>
+                            <li><code class="bg-gray-200 px-1">.toFixed(n)</code> : تقريب الرقم لـ n رقم بعد الفاصلة.
+                            </li>
+                            <li><code class="bg-gray-200 px-1">Math.max()</code> : أكبر رقم.</li>
+                            <li><code class="bg-gray-200 px-1">Math.random()</code> : رقم عشوائي بين 0 و 1.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-6 bg-blue-50 p-4 rounded-lg border border-blue-200">
+                    <h4 class="font-bold text-blue-800">مهمة نهائية:</h4>
+                    <p class="text-sm text-gray-700 mt-1">أنشئ مصفوفة أسماء، استخدم <code>filter</code> لأخذ الأسماء
+                        التي تبدأ بحرف "أ"، ثم استخدم <code>forEach</code> لطباعتها باللغة الإنجليزية (Upper Case).</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer class="bg-gray-900 text-gray-400 py-8 text-center text-sm mt-12">
+        <p>تم تصميم هذا الدليل التعليمي لمساعدة طلاب البرمجة.</p>
+        <p>جميع الحقوق محفوظة &copy; 2023</p>
+    </footer>
+
+    <!-- JavaScript للتفاعل (تشغيل الكود) -->
+    <script>
+        // دالة لتحميل مكتبة Prism.js مرة أخرى عند التمرير أو الحاجة لتلوين الكود الجديد إذا لزم الأمر
+        document.addEventListener('DOMContentLoaded', () => {
+            Prism.highlightAll();
+        });
+
+        // دالة تشغيل الكود بشكل آمن نسبياً للتجربة
+        function runCode(textareaId, outputId) {
+            const code = document.getElementById(textareaId).value;
+            const outputDiv = document.getElementById(outputId);
+            outputDiv.innerHTML = ''; // مسح المحتوى القديم
+
+            // تجاوز console.log للطباعة في div الخاص بنا
+            const originalLog = console.log;
+            const logs = [];
+
+            console.log = function (...args) {
+                logs.push(args.join(' '));
+                outputDiv.innerHTML += '<div class="border-b border-gray-700 py-1">' + args.join(' ') + '</div>';
+                // originalLog.apply(console, args); // (اختياري) طباعة في كونسول المتصفح أيضاً
+            };
+
+            try {
+                // استخدام new Function بدلاً من eval لقلة خطورته قليلاً في السياق المعزول
+                new Function(code)();
+            } catch (error) {
+                outputDiv.innerHTML += '<div class="text-red-500 font-bold py-2">Error: ' + error.message + '</div>';
+            }
+
+            // إعادة console.log الأصلي
+            console.log = originalLog;
+        }
+    </script>
+</body>
+
+</html>

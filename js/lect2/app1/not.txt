@@ -1,0 +1,17 @@
+     - varible (1hr)
+                var - let - const
+                DataType
+                Math Operators (+ - * / %)
+
+            - condition (2hr)
+                if / else
+                Ternary Operator
+                Comparisons Operator 
+                Logical Operators 
+            
+            - Loops 
+            Functions (2hr)
+                Declarations Function
+                Expression Function
+                    Anonymous Functions
+                    Arrow Functions
